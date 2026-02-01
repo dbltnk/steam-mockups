@@ -366,16 +366,20 @@ const Discovery = {
         const videoEl = document.getElementById('queue-video');
         const imageEl = document.getElementById('queue-image');
 
+        const fullscreenBtn = document.getElementById('media-fullscreen');
+
         if (item.type === 'video') {
             imageEl.classList.add('hidden');
             videoEl.classList.remove('hidden');
             videoEl.src = item.src;
             videoEl.play().catch(() => {});
+            fullscreenBtn.style.display = 'none';
         } else {
             videoEl.pause();
             videoEl.classList.add('hidden');
             imageEl.classList.remove('hidden');
             imageEl.src = item.src;
+            fullscreenBtn.style.display = '';
         }
 
         // Update active thumbnail
