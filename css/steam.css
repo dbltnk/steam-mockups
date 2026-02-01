@@ -269,6 +269,9 @@ img {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
 }
 
 .queue-sidebar-top {
@@ -435,11 +438,7 @@ img {
 
 /* Details Panel */
 .queue-details-panel {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--steam-medium);
-    /* Match the width of the media section (left column) */
-    max-width: calc(100% - 340px - 1.5rem);
+    margin-top: 1rem;
 }
 
 .queue-details-panel.hidden {
@@ -510,18 +509,6 @@ img {
     margin: 1rem 0;
 }
 
-.description-wishlist-banner {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--steam-medium);
-    display: flex;
-    justify-content: center;
-}
-
-.description-wishlist-banner .btn {
-    min-width: 250px;
-}
-
 /* ================ */
 /* RESPONSIVE       */
 /* ================ */
@@ -559,10 +546,6 @@ img {
 
     .queue-actions .btn {
         flex: 1;
-    }
-
-    .queue-details-panel {
-        max-width: 100%;
     }
 }
 

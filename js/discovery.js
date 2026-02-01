@@ -231,16 +231,6 @@ const Discovery = {
                     `<video src="${App.getGameAssetPath(game.slug, 'trailers/')}$1" controls loop muted autoplay playsinline></video>`
                 );
 
-                // Add wishlist banner at the end
-                const wishlistUrl = game.wishlistUrl || '#';
-                html += `
-                    <div class="description-wishlist-banner">
-                        <a href="${wishlistUrl}" target="_blank" class="btn btn-wishlist btn-large">
-                            Add to Wishlist
-                        </a>
-                    </div>
-                `;
-
                 descriptionEl.innerHTML = html;
             } else {
                 // Fallback if marked.js isn't loaded
