@@ -241,24 +241,42 @@ const Discovery = {
                     gfm: true
                 });
 
-                // Process relative image paths
+                // Process relative image paths for screenshots
                 markdown = markdown.replace(
                     /!\[([^\]]*)\]\(screenshots\/([^)]+)\)/g,
                     `![$1](${App.getGameAssetPath(game.slug, 'screenshots/')}$2)`
                 );
 
-                // Convert video tags to placeholder before markdown parsing
+                // Process relative image paths for extras
+                markdown = markdown.replace(
+                    /!\[([^\]]*)\]\(extras\/([^)]+)\)/g,
+                    `![$1](${App.getGameAssetPath(game.slug, 'extras/')}$2)`
+                );
+
+                // Convert video tags to placeholder before markdown parsing (trailers)
                 markdown = markdown.replace(
                     /<video[^>]*src="trailers\/([^"]+)"[^>]*><\/video>/g,
-                    `%%VIDEO:$1%%`
+                    `%%VIDEO_TRAILERS:$1%%`
+                );
+
+                // Convert video tags to placeholder before markdown parsing (extras)
+                markdown = markdown.replace(
+                    /<video[^>]*src="extras\/([^"]+)"[^>]*><\/video>/g,
+                    `%%VIDEO_EXTRAS:$1%%`
                 );
 
                 let html = marked.parse(markdown);
 
-                // Convert video placeholders back to actual video tags (autoplay muted)
+                // Convert video placeholders back to actual video tags (trailers)
                 html = html.replace(
-                    /%%VIDEO:([^%]+)%%/g,
+                    /%%VIDEO_TRAILERS:([^%]+)%%/g,
                     `<video src="${App.getGameAssetPath(game.slug, 'trailers/')}$1" controls loop muted autoplay playsinline></video>`
+                );
+
+                // Convert video placeholders back to actual video tags (extras)
+                html = html.replace(
+                    /%%VIDEO_EXTRAS:([^%]+)%%/g,
+                    `<video src="${App.getGameAssetPath(game.slug, 'extras/')}$1" controls loop muted autoplay playsinline></video>`
                 );
 
                 descriptionEl.innerHTML = html;
