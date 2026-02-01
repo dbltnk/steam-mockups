@@ -1,0 +1,643 @@
+/* Steam Color Variables */
+:root {
+    --steam-darkest: #171a21;
+    --steam-dark: #1b2838;
+    --steam-medium: #2a475e;
+    --steam-light: #66c0f4;
+    --steam-text: #c7d5e0;
+    --steam-text-muted: #8f98a0;
+    --steam-green: #4c6b22;
+    --steam-green-hover: #5c7a2a;
+    --steam-blue: #1a9fff;
+    --steam-blue-hover: #47b2ff;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--steam-darkest);
+    color: var(--steam-text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--steam-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #fff;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* View Management */
+.view {
+    display: block;
+}
+
+.view.hidden {
+    display: none;
+}
+
+/* ==================== */
+/* DISCOVERY QUEUE PAGE */
+/* ==================== */
+
+#discovery-view {
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Large Side Navigation Buttons */
+.side-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(to bottom, rgba(42, 71, 94, 0.9) 0%, rgba(27, 40, 56, 0.9) 100%);
+    border: 1px solid var(--steam-medium);
+    color: var(--steam-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+.side-nav:hover {
+    background: linear-gradient(to bottom, var(--steam-light) 0%, #4a9ac7 100%);
+    color: var(--steam-darkest);
+}
+
+.side-nav svg {
+    width: 40px;
+    height: 40px;
+}
+
+.side-nav-prev {
+    left: 0;
+    border-radius: 0 8px 8px 0;
+    border-left: none;
+}
+
+.side-nav-next {
+    right: 0;
+    border-radius: 8px 0 0 8px;
+    border-right: none;
+}
+
+.queue-page {
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 5rem 2rem;
+}
+
+/* Queue Header */
+.queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0 1rem;
+    flex-shrink: 0;
+}
+
+.queue-game-title {
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+
+.queue-progress {
+    color: var(--steam-text-muted);
+    font-size: 0.95rem;
+}
+
+/* Queue Content - Two Column Layout */
+.queue-content {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 1.5rem;
+}
+
+/* Left Column - Media Section */
+.queue-media-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.queue-main-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.queue-video,
+.queue-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.queue-video.hidden,
+.queue-image.hidden {
+    display: none;
+}
+
+/* Thumbnail Strip */
+.queue-thumbnails-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    flex-shrink: 0;
+}
+
+.thumb-nav {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--steam-medium);
+    color: var(--steam-text);
+    width: 32px;
+    height: 64px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.thumb-nav:hover {
+    background: var(--steam-medium);
+    color: #fff;
+}
+
+.thumb-nav svg {
+    width: 18px;
+    height: 18px;
+}
+
+.queue-thumbnails {
+    flex: 1;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 2px;
+}
+
+.queue-thumbnails::-webkit-scrollbar {
+    display: none;
+}
+
+.queue-thumb {
+    width: 116px;
+    height: 65px;
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+    overflow: hidden;
+    position: relative;
+}
+
+.queue-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.queue-thumb:hover {
+    opacity: 1;
+}
+
+.queue-thumb.active {
+    opacity: 1;
+    border-color: #fff;
+}
+
+.queue-thumb-video::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.queue-thumb-video::after {
+    content: '▶';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 1.5rem;
+    z-index: 2;
+}
+
+/* Right Column - Sidebar */
+.queue-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.queue-sidebar-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 280px;
+}
+
+.queue-capsule {
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.queue-capsule img {
+    width: 100%;
+}
+
+.queue-description {
+    color: var(--steam-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.queue-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.queue-meta-row {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.meta-label {
+    color: var(--steam-text-muted);
+    flex-shrink: 0;
+}
+
+.meta-value {
+    color: var(--steam-text);
+}
+
+.meta-link {
+    color: var(--steam-light);
+    cursor: pointer;
+}
+
+.meta-link:hover {
+    color: #fff;
+}
+
+.queue-tags-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 60px;
+}
+
+.tags-label {
+    color: var(--steam-text-muted);
+    font-size: 0.8rem;
+}
+
+.queue-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tag {
+    background: rgba(103, 193, 245, 0.2);
+    color: var(--steam-light);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid rgba(103, 193, 245, 0.3);
+    transition: all 0.2s ease;
+}
+
+.tag:hover {
+    background: rgba(103, 193, 245, 0.3);
+}
+
+.queue-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* Buttons */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.btn-large {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-large .btn-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.btn-wishlist {
+    background: linear-gradient(to bottom, #6fa720 5%, #588a1b 95%);
+    color: #d2e885;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+
+.btn-wishlist:hover {
+    background: linear-gradient(to bottom, #7eb82a 5%, #6fa720 95%);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: linear-gradient(to bottom, #47bfff 5%, #1a9fff 95%);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(to bottom, #6cd2ff 5%, #47bfff 95%);
+}
+
+.btn-next {
+    background: linear-gradient(to bottom, var(--steam-medium) 5%, var(--steam-dark) 95%);
+    color: var(--steam-text);
+    border: 1px solid var(--steam-medium);
+}
+
+.btn-next:hover {
+    background: linear-gradient(to bottom, #3a5a75 5%, var(--steam-medium) 95%);
+    color: #fff;
+}
+
+/* Details Panel */
+.queue-details-panel {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--steam-medium);
+    /* Match the width of the media section (left column) */
+    max-width: calc(100% - 340px - 1.5rem);
+}
+
+.queue-details-panel.hidden {
+    display: none;
+}
+
+/* Game About Section (Details Panel) */
+.game-about {
+    background: var(--steam-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.game-about h2 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--steam-medium);
+}
+
+.game-description {
+    color: var(--steam-text);
+    line-height: 1.7;
+}
+
+.game-description h2,
+.game-description h3 {
+    color: #fff;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.game-description h2 {
+    font-size: 1.3rem;
+}
+
+.game-description h3 {
+    font-size: 1.1rem;
+}
+
+.game-description p {
+    margin-bottom: 1rem;
+}
+
+.game-description ul,
+.game-description ol {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.game-description li {
+    margin-bottom: 0.5rem;
+}
+
+.game-description img {
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.game-description strong {
+    color: #fff;
+}
+
+.game-description video {
+    width: 100%;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.description-wishlist-banner {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--steam-medium);
+    display: flex;
+    justify-content: center;
+}
+
+.description-wishlist-banner .btn {
+    min-width: 250px;
+}
+
+/* ================ */
+/* RESPONSIVE       */
+/* ================ */
+
+@media (max-width: 1024px) {
+    .queue-content {
+        grid-template-columns: 1fr;
+    }
+
+    .queue-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .queue-sidebar-top {
+        flex: 1;
+        min-width: 250px;
+        min-height: auto;
+    }
+
+    .queue-capsule {
+        width: 200px;
+    }
+
+    .queue-meta,
+    .queue-tags-section {
+        width: 100%;
+    }
+
+    .queue-actions {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .queue-actions .btn {
+        flex: 1;
+    }
+
+    .queue-details-panel {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .side-nav {
+        width: 40px;
+        height: 80px;
+    }
+
+    .side-nav svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .queue-page {
+        padding: 0.5rem 3rem;
+    }
+
+    .queue-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .queue-game-title {
+        font-size: 1.25rem;
+    }
+
+    .queue-thumb {
+        width: 90px;
+        height: 50px;
+    }
+
+    .queue-sidebar {
+        flex-direction: column;
+    }
+
+    .queue-capsule {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .queue-actions {
+        flex-direction: column;
+    }
+}
+
+/* ================ */
+/* UTILITIES        */
+/* ================ */
+
+/* Keyboard Focus Styles */
+.side-nav:focus-visible,
+.thumb-nav:focus-visible,
+.queue-thumb:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--steam-light);
+    outline-offset: 2px;
+}
+
+/* Loading State */
+.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Smooth Transitions */
+.queue-main-media {
+    transition: opacity 0.3s ease;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.fade-in {
+    opacity: 1;
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Discovery Queue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/steam.css">
+</head>
+<body>
+    <!-- Discovery Queue View -->
+    <div id="discovery-view" class="view">
+        <!-- Large side navigation buttons -->
+        <button class="side-nav side-nav-prev" id="prev-btn" aria-label="Previous game">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </button>
+        <button class="side-nav side-nav-next" id="next-btn" aria-label="Next game">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+            </svg>
+        </button>
+
+        <div class="queue-page">
+            <!-- Header with game title -->
+            <header class="queue-header">
+                <h1 class="queue-game-title" id="queue-game-title">Loading...</h1>
+                <span class="queue-progress"><span id="queue-current">1</span> / <span id="queue-total">0</span></span>
+            </header>
+
+            <!-- Main content area -->
+            <div class="queue-content">
+                <!-- Left column - Media -->
+                <div class="queue-media-section">
+                    <!-- Main media display -->
+                    <div class="queue-main-media" id="queue-main-media">
+                        <video id="queue-video" class="queue-video" controls loop autoplay playsinline></video>
+                        <img id="queue-image" src="" alt="Screenshot" class="queue-image hidden">
+                    </div>
+
+                    <!-- Thumbnail strip -->
+                    <div class="queue-thumbnails-wrapper">
+                        <button class="thumb-nav thumb-nav-prev" id="thumb-prev" aria-label="Scroll left">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                            </svg>
+                        </button>
+                        <div class="queue-thumbnails" id="queue-thumbnails"></div>
+                        <button class="thumb-nav thumb-nav-next" id="thumb-next" aria-label="Scroll right">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right column - Info sidebar -->
+                <div class="queue-sidebar">
+                    <div class="queue-capsule">
+                        <img id="queue-capsule" src="" alt="Game capsule">
+                    </div>
+
+                    <div class="queue-sidebar-top">
+                        <p class="queue-description" id="queue-description"></p>
+
+                        <div class="queue-meta">
+                            <div class="queue-meta-row">
+                                <span class="meta-label">RELEASE DATE:</span>
+                                <span class="meta-value">Coming Soon</span>
+                            </div>
+                            <div class="queue-meta-row">
+                                <span class="meta-label">DEVELOPER:</span>
+                                <span class="meta-value meta-link" id="queue-developer"></span>
+                            </div>
+                            <div class="queue-meta-row">
+                                <span class="meta-label">PUBLISHER:</span>
+                                <span class="meta-value meta-link" id="queue-publisher"></span>
+                            </div>
+                        </div>
+
+                        <div class="queue-tags-section">
+                            <span class="tags-label">Popular user-defined tags for this product:</span>
+                            <div class="queue-tags" id="queue-tags"></div>
+                        </div>
+                    </div>
+
+                    <div class="queue-actions">
+                        <button id="queue-next-btn" class="btn btn-next btn-large">
+                            Next
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon">
+                                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                            </svg>
+                        </button>
+                        <a href="#" id="queue-wishlist-btn" class="btn btn-wishlist btn-large" target="_blank">
+                            Add to Wishlist
+                        </a>
+                        <button id="queue-details-btn" class="btn btn-secondary btn-large">
+                            Show Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable details section -->
+            <div class="queue-details-panel hidden" id="queue-details-panel">
+                <section class="game-about">
+                    <h2>About This Game</h2>
+                    <div class="game-description" id="queue-full-description">
+                        Loading description...
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/discovery.js"></script>
+</body>
+</html>
