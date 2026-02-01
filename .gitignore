@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Screenshots/mockups (reference only)
+*.png
+*.psd
+
+# Node (if added later)
+node_modules/
