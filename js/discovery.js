@@ -60,6 +60,20 @@ const Discovery = {
         // Show/Hide Details button
         detailsBtn.addEventListener('click', () => this.toggleDetails());
 
+        // Media navigation (arrows on main media)
+        document.getElementById('media-prev').addEventListener('click', () => this.prevMedia());
+        document.getElementById('media-next').addEventListener('click', () => this.nextMedia());
+
+        // Fullscreen functionality
+        document.getElementById('media-fullscreen').addEventListener('click', () => this.openFullscreen());
+        document.getElementById('queue-image').addEventListener('click', () => this.openFullscreen());
+        document.getElementById('fullscreen-close').addEventListener('click', () => this.closeFullscreen());
+        document.getElementById('fullscreen-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'fullscreen-overlay') this.closeFullscreen();
+        });
+        document.getElementById('fullscreen-prev').addEventListener('click', () => this.prevMedia());
+        document.getElementById('fullscreen-next').addEventListener('click', () => this.nextMedia());
+
         // Keyboard navigation
         document.addEventListener('keydown', (e) => this.handleKeyboard(e));
     },
@@ -68,16 +82,33 @@ const Discovery = {
      * Handle keyboard navigation
      */
     handleKeyboard(e) {
+        const isFullscreen = !document.getElementById('fullscreen-overlay').classList.contains('hidden');
+
         switch (e.key) {
             case 'ArrowLeft':
-                this.prev();
+                if (isFullscreen) {
+                    this.prevMedia();
+                } else {
+                    this.prev();
+                }
                 break;
             case 'ArrowRight':
-                this.next();
+                if (isFullscreen) {
+                    this.nextMedia();
+                } else {
+                    this.next();
+                }
                 break;
             case 'd':
             case 'D':
-                this.toggleDetails();
+                if (!isFullscreen) {
+                    this.toggleDetails();
+                }
+                break;
+            case 'Escape':
+                if (isFullscreen) {
+                    this.closeFullscreen();
+                }
                 break;
         }
     },
@@ -109,7 +140,7 @@ const Discovery = {
         if (this.detailsVisible) {
             this.detailsVisible = false;
             document.getElementById('queue-details-panel').classList.add('hidden');
-            document.getElementById('queue-details-btn').textContent = 'Show Details';
+            document.getElementById('queue-details-btn').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     },
@@ -124,13 +155,11 @@ const Discovery = {
 
         if (this.detailsVisible) {
             panel.classList.remove('hidden');
-            btn.textContent = 'Hide Details';
+            btn.classList.add('hidden');
             this.loadDescription();
-            // Scroll to show details
-            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
             panel.classList.add('hidden');
-            btn.textContent = 'Show Details';
+            btn.classList.remove('hidden');
         }
     },
 
@@ -161,9 +190,10 @@ const Discovery = {
         document.getElementById('queue-developer').textContent = game.developer || 'Unknown';
         document.getElementById('queue-publisher').textContent = game.publisher || 'Unknown';
 
-        // Update tags
+        // Update tags (show first 5 only)
         const tagsContainer = document.getElementById('queue-tags');
         tagsContainer.innerHTML = (game.tags || [])
+            .slice(0, 5)
             .map(tag => `<span class="tag">${tag}</span>`)
             .join('');
 
@@ -334,6 +364,53 @@ const Discovery = {
         document.querySelectorAll('.queue-thumb').forEach((thumb, i) => {
             thumb.classList.toggle('active', i === index);
         });
+
+        // Update fullscreen image if open
+        const overlay = document.getElementById('fullscreen-overlay');
+        if (!overlay.classList.contains('hidden') && item.type === 'image') {
+            document.getElementById('fullscreen-image').src = item.src;
+        }
+    },
+
+    /**
+     * Go to previous media item
+     */
+    prevMedia() {
+        if (this.mediaItems.length === 0) return;
+        const newIndex = (this.currentMediaIndex - 1 + this.mediaItems.length) % this.mediaItems.length;
+        this.showMedia(newIndex);
+    },
+
+    /**
+     * Go to next media item
+     */
+    nextMedia() {
+        if (this.mediaItems.length === 0) return;
+        const newIndex = (this.currentMediaIndex + 1) % this.mediaItems.length;
+        this.showMedia(newIndex);
+    },
+
+    /**
+     * Open fullscreen overlay
+     */
+    openFullscreen() {
+        const item = this.mediaItems[this.currentMediaIndex];
+        if (!item || item.type !== 'image') return;
+
+        const overlay = document.getElementById('fullscreen-overlay');
+        const img = document.getElementById('fullscreen-image');
+        img.src = item.src;
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    },
+
+    /**
+     * Close fullscreen overlay
+     */
+    closeFullscreen() {
+        const overlay = document.getElementById('fullscreen-overlay');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
     },
 
     /**

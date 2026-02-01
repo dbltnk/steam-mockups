@@ -37,6 +37,45 @@
                     <div class="queue-main-media" id="queue-main-media">
                         <video id="queue-video" class="queue-video" controls loop autoplay playsinline></video>
                         <img id="queue-image" src="" alt="Screenshot" class="queue-image hidden">
+
+                        <!-- Media navigation arrows -->
+                        <button class="media-nav media-nav-prev" id="media-prev" aria-label="Previous media">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                            </svg>
+                        </button>
+                        <button class="media-nav media-nav-next" id="media-next" aria-label="Next media">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Fullscreen button -->
+                        <button class="media-fullscreen" id="media-fullscreen" aria-label="View fullscreen">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Fullscreen overlay -->
+                    <div class="fullscreen-overlay hidden" id="fullscreen-overlay">
+                        <button class="fullscreen-close" id="fullscreen-close" aria-label="Close fullscreen">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                        </button>
+                        <button class="fullscreen-nav fullscreen-nav-prev" id="fullscreen-prev" aria-label="Previous">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                            </svg>
+                        </button>
+                        <img id="fullscreen-image" src="" alt="Fullscreen view">
+                        <button class="fullscreen-nav fullscreen-nav-next" id="fullscreen-next" aria-label="Next">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+                            </svg>
+                        </button>
                     </div>
 
                     <!-- Thumbnail strip -->
@@ -54,14 +93,24 @@
                         </button>
                     </div>
 
-                    <!-- Expandable details section -->
-                    <div class="queue-details-panel hidden" id="queue-details-panel">
-                        <section class="game-about">
-                            <h2>About This Game</h2>
-                            <div class="game-description" id="queue-full-description">
-                                Loading description...
-                            </div>
-                        </section>
+                    <!-- Show/Hide Details button / Details panel wrapper -->
+                    <div class="queue-details-area">
+                        <button id="queue-details-btn" class="btn-details">
+                            <span class="details-btn-text">Show Details</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="details-btn-icon">
+                                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Expandable details section -->
+                        <div class="queue-details-panel hidden" id="queue-details-panel">
+                            <section class="game-about">
+                                <h2>About This Game</h2>
+                                <div class="game-description" id="queue-full-description">
+                                    Loading description...
+                                </div>
+                            </section>
+                        </div>
                     </div>
                 </div>
 
@@ -105,9 +154,6 @@
                         <a href="#" id="queue-wishlist-btn" class="btn btn-wishlist btn-large" target="_blank">
                             Add to Wishlist
                         </a>
-                        <button id="queue-details-btn" class="btn btn-secondary btn-large">
-                            Show Details
-                        </button>
                     </div>
                 </div>
             </div>
